@@ -5,7 +5,7 @@ const src = path.join(import.meta.dir, '..');
 
 export async function bundleAssets({ minify }: { minify: boolean }): Promise<Map<string, string>> {
   const result = await Bun.build({
-    entrypoints: [path.join(src, 'styles', 'index.css'), path.join(src, 'client', 'home.ts')],
+    entrypoints: [path.join(src, 'styles', 'index.css')],
     plugins: [tailwind],
     external: ['/*.woff2'],
     minify,

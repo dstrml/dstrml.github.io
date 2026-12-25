@@ -11,10 +11,7 @@ async function servePage(pathname: string): Promise<Response> {
   if (!route) return new Response("Not found", { status: 404 });
 
   const assets = await bundleAssets({ minify: false });
-  const html = renderPage(route, {
-    css: assets.get("index")!,
-    js: route.entry ? assets.get(route.entry) : undefined,
-  });
+  const html = renderPage(route, { css: assets.get("index")! });
   return new Response(html, {
     status: route.path === "/404" ? 404 : 200,
     headers: { "Content-Type": "text/html; charset=utf-8" },

@@ -5,7 +5,7 @@ import type { Route } from './routes';
 const escapeHtml = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-export function renderPage(route: Route, { css, js }: { css: string; js?: string }): string {
+export function renderPage(route: Route, { css }: { css: string }): string {
   const title = escapeHtml(route.meta?.title ?? SITE_TITLE);
   const description = escapeHtml(route.meta?.description ?? SITE_DESCRIPTION);
   const url = `${SITE_URL}${route.path === '/' ? '/' : `${route.path}/`}`;
@@ -18,6 +18,7 @@ export function renderPage(route: Route, { css, js }: { css: string; js?: string
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="${url}" />
     <title>${title}</title>
     <meta name="description" content="${description}" />
@@ -26,9 +27,9 @@ export function renderPage(route: Route, { css, js }: { css: string; js?: string
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
-    <link rel="preload" href="/CosmicOcto-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/SchibstedGrotesk.woff2" as="font" type="font/woff2" crossorigin />
     <style>${css}</style>
-${js ? `    <script type="module">${js}</script>\n` : ''}  </head>
+  </head>
   <body>
     <div id="root">${app}</div>
   </body>

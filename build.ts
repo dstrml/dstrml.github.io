@@ -21,10 +21,7 @@ async function prerenderRoutes(routes: Route[], assets: Map<string, string>) {
   if (!css) throw new Error("Missing stylesheet");
 
   for (const route of routes) {
-    const js = route.entry ? assets.get(route.entry) : undefined;
-    if (route.entry && !js) throw new Error(`Missing client script "${route.entry}" for ${route.path}`);
-
-    const html = renderPage(route, { css, js });
+    const html = renderPage(route, { css });
     const file = outputPath(route.path);
     await Bun.write(file, html);
     logFile(file, html.length);

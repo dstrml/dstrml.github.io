@@ -1,7 +1,66 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Cosmic Octo';
-  font-display: block;
-  src: url('/CosmicOcto-Medium.woff2') format('woff2');
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/SchibstedGrotesk.woff2') format('woff2');
+}
+
+@theme {
+  --color-ink: #1234e8;
+  --color-paper: #fff;
+  --font-sans: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+}
+
+@utility headline {
+  font-size: clamp(2.75rem, 4.8vw, 6rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+@utility link {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+  }
+}
+
+.rays {
+  transform-origin: 0 308px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rays {
+    animation: rays 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  }
+}
+
+@keyframes rays {
+  from {
+    transform: scale(0);
+  }
 }
